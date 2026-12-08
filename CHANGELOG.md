@@ -10,6 +10,8 @@ the notes of the version's GitHub Release.
 
 ## [Unreleased]
 
+## [0.1.5] - 2026-12-08
+
 ### Changed
 
 - Trademark notice for OC Transpo (no logo: the terms of use reserve its trademarks)
@@ -64,7 +66,8 @@ the notes of the version's GitHub Release.
 - Stop search by name or number, in the stop list shipped with the image.
 - Dashboard widget, scene trigger and scene action (Gladys 5.1.0+).
 
-[Unreleased]: https://github.com/LM1LC3N7/gladys-octranspo/compare/v0.1.4...HEAD
+[Unreleased]: https://github.com/LM1LC3N7/gladys-octranspo/compare/v0.1.5...HEAD
+[0.1.5]: https://github.com/LM1LC3N7/gladys-octranspo/compare/v0.1.4...v0.1.5
 [0.1.4]: https://github.com/LM1LC3N7/gladys-octranspo/compare/v0.1.3...v0.1.4
 [0.1.3]: https://github.com/LM1LC3N7/gladys-octranspo/compare/v0.1.2...v0.1.3
 [0.1.2]: https://github.com/LM1LC3N7/gladys-octranspo/compare/v0.1.1...v0.1.2
