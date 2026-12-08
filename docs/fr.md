@@ -5,6 +5,8 @@ chez vous, dans Gladys.
 
 Cette intégration n'est pas affiliée à OC Transpo ni à la Ville d'Ottawa.
 
+OC Transpo et son logo sont des marques d'OC Transpo Corporation. Cette intégration est non officielle, sans lien avec OC Transpo Corporation ni approuvée par OC Transpo Corporation.
+
 ## Démarrer en 3 étapes
 
 Aucune connaissance technique n'est nécessaire, et aucun compte non plus pour

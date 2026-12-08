@@ -5,6 +5,8 @@ The **next OC Transpo bus and O-Train departures** near your home, in Gladys.
 This integration is not affiliated with OC Transpo nor with the City of
 Ottawa.
 
+OC Transpo and its logo are trademarks of OC Transpo Corporation. This integration is unofficial and is not affiliated with, endorsed or sponsored by OC Transpo Corporation.
+
 ## Get started in 3 steps
 
 No technical knowledge is needed, and no account to begin with.

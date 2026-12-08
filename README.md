@@ -15,6 +15,8 @@ Unofficial: not affiliated with OC Transpo nor with the City of Ottawa.
 
 User documentation: [français](docs/fr.md) · [English](docs/en.md).
 
+OC Transpo and its logo are trademarks of OC Transpo Corporation. This integration is unofficial and is not affiliated with, endorsed or sponsored by OC Transpo Corporation.
+
 ## What you get in Gladys
 
 | Kind                  | Content                                                    |
