@@ -10,6 +10,8 @@ the notes of the version's GitHub Release.
 
 ## [Unreleased]
 
+## [0.1.9] - 2026-12-31
+
 ### Fixed
 
 - A stop OC Transpo no longer serves said "No upcoming departure". The device, the dashboard card and the
@@ -127,7 +129,8 @@ the notes of the version's GitHub Release.
 - Stop search by name or number, in the stop list shipped with the image.
 - Dashboard widget, scene trigger and scene action (Gladys 5.1.0+).
 
-[Unreleased]: https://github.com/LM1LC3N7/gladys-octranspo/compare/v0.1.8...HEAD
+[Unreleased]: https://github.com/LM1LC3N7/gladys-octranspo/compare/v0.1.9...HEAD
+[0.1.9]: https://github.com/LM1LC3N7/gladys-octranspo/compare/v0.1.8...v0.1.9
 [0.1.8]: https://github.com/LM1LC3N7/gladys-octranspo/compare/v0.1.7...v0.1.8
 [0.1.7]: https://github.com/LM1LC3N7/gladys-octranspo/compare/v0.1.6...v0.1.7
 [0.1.6]: https://github.com/LM1LC3N7/gladys-octranspo/compare/v0.1.5...v0.1.6
