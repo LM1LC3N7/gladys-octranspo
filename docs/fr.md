@@ -143,6 +143,7 @@ seuils franchis entre-temps, et un bus déjà parti n'est jamais annoncé.
 | Rien dans l'onglet Découverte                          | Lisez le message de la page de configuration : il dit ce qui manque.                                                                                                       |
 | « OC Transpo a refusé la clé d'API »                   | Vérifiez que vous avez collé la clé primaire de l'abonnement GTFS-RT, et que l'abonnement est actif.                                                                       |
 | « L'arrêt … n'est pas dans la liste des arrêts »       | Vérifiez le numéro sur le panneau. Un arrêt tout nouveau arrive avec la prochaine version de l'intégration.                                                                |
+| « Arrêt inconnu : vérifiez son numéro »                | Ce numéro n'est pas dans la liste des arrêts : vérifiez-le sur le panneau. Un arrêt tout nouveau arrive avec la prochaine version de l'intégration.                        |
 | Un arrêt reste à 999                                   | Aucun passage prévu (la nuit), ou un filtre de ligne qui ne correspond à aucune ligne de l'arrêt.                                                                          |
 | « Arrêt plus desservi »                                | Le réseau a supprimé, déplacé ou suspendu cet arrêt. Choisissez-en un autre avec « Chercher un arrêt » ; l'appareil remarche tout seul si l'arrêt est de nouveau desservi. |
 

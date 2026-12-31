@@ -8,6 +8,8 @@ Next patch: without a key, one repeat a weekday at Lincoln Fields (3014), route 
 
 Next patch: code 9056 holds two stops 10 km apart (also 6636, 9820); one id in 404 and the other empty reads « no departure » (stopTimes, 4 codes); say in the French doc that count is empty for a removed stop
 
+Next patch, optional: count as failed a read the last good feed stands in for (`getTripUpdates`, `STALE_FEED_MAX_MS`), so that "0 min" goes about 5 minutes after an empty or cut answer rather than 8. Not done: the read has to be flagged through `getTripUpdates`, `onPoll` and `pollDevice`, and cut answers alternating with errors would make the board flicker between 999 and the real waits
+
 ## Decisions
 
 - **"Departure approaching" (2026-12-31)**: `src/scenes/triggers.js` follows a

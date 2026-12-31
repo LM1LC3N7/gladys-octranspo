@@ -19,6 +19,9 @@ the notes of the version's GitHub Release.
 - "Departure approaching" could announce, once the source was back, a bus already gone, or a threshold
   crossed up to 15 minutes earlier. A bus that left during the failure is no longer announced, and after
   5 minutes without a good read the thresholds crossed meanwhile are dropped.
+- A stop number missing from the stop list, a typing mistake for instance, left its device empty: only the
+  dashboard card said why. The device now shows 999 and "Unknown stop: check its number", and the scene
+  action "Read the next departures" returns that text and empty numbers instead of failing.
 
 ## [0.1.9] - 2026-12-31
 

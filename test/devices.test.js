@@ -189,9 +189,11 @@ test('a device removed from the configuration is ignored', async () => {
 test('a stop code missing from the stop table says so', async () => {
   const unknown = normalizeConfig({ stops: '99999' });
   const [blueprint] = buildBlueprints(createFakeGladys(), unknown);
-  await assert.rejects(blueprint.read(unknown), (err) =>
-    /n’est pas dans la liste des arrêts OC Transpo/.test(err.userMessage.fr),
-  );
+  await assert.rejects(blueprint.read(unknown), (err) => {
+    assert.match(err.userMessage.fr, /n’est pas dans la liste des arrêts OC Transpo/);
+    assert.equal(err.message, 'Stop 99999 is not in the stop list');
+    return true;
+  });
 });
 
 test('a widget pointing at nothing gets an explanation', () => {
