@@ -6,6 +6,8 @@
 
 Next patch: without a key, one repeat a weekday at Lincoln Fields (3014), route 85: the two platforms are 5 min 50 s apart but Transitous cuts the seconds, so 6 minutes (src/scenes/triggers.js:119); with a key, the loops of the 226 last just 6 minutes
 
+Next patch: code 9056 holds two stops 10 km apart (also 6636, 9820); one id in 404 and the other empty reads « no departure » (stopTimes, 4 codes); say in the French doc that count is empty for a removed stop
+
 ## Decisions
 
 - **"Departure approaching" (2026-12-31)**: `src/scenes/triggers.js` follows a
