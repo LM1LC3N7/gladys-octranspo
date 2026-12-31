@@ -104,6 +104,8 @@ filter after `@` and a name after `:`.
   departure is scheduled.
 - **Next departure route**…: the route ("7", "1" for O-Train Line 1).
 - **Next departures**: a summary, e.g. `7 3 min · 6 ~11 min`.
+  A wait of more than 2 hours reads in hours ("~7 h"), from 48 hours in days
+  ("~3 d").
 
 ## Scenes
 
@@ -116,14 +118,15 @@ comes in {{minutes}} minutes".
 
 ## Troubleshooting
 
-| Message or symptom                                | What to do                                                                                              |
-| ------------------------------------------------- | ------------------------------------------------------------------------------------------------------- |
-| "set the address of your house"                   | _Settings → Houses_: place the house on the map, then save the configuration of the integration again.  |
-| "Gladys did not share the location of your house" | Reinstall the integration and accept the location access, or type stop numbers.                         |
-| Nothing in the Discover tab                       | Read the message of the configuration page: it says what is missing.                                    |
-| "OC Transpo refused the API key"                  | Check that you pasted the primary key of the GTFS-RT subscription, and that the subscription is active. |
-| "Stop … is not in the OC Transpo stop list"       | Check the number on the sign. A brand new stop comes with the next version of the integration.          |
-| A stop stays at 999                               | No departure scheduled (at night), or a route filter matching no route of the stop.                     |
+| Message or symptom                                | What to do                                                                                                                                               |
+| ------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| "set the address of your house"                   | _Settings → Houses_: place the house on the map, then save the configuration of the integration again.                                                   |
+| "Gladys did not share the location of your house" | Reinstall the integration and accept the location access, or type stop numbers.                                                                          |
+| Nothing in the Discover tab                       | Read the message of the configuration page: it says what is missing.                                                                                     |
+| "OC Transpo refused the API key"                  | Check that you pasted the primary key of the GTFS-RT subscription, and that the subscription is active.                                                  |
+| "Stop … is not in the OC Transpo stop list"       | Check the number on the sign. A brand new stop comes with the next version of the integration.                                                           |
+| A stop stays at 999                               | No departure scheduled (at night), or a route filter matching no route of the stop.                                                                      |
+| "Stop no longer served"                           | The operator removed, moved or suspended this stop. Choose another one with "Find a stop"; the device works again by itself if the stop is served again. |
 
 ## Privacy, data and licences
 

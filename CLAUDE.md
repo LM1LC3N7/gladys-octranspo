@@ -108,6 +108,12 @@ query]`: `ids` for the real-time feed, `query` for Transitous (the station
   when there is one). Names are published in capitals and title cased by
   `NETWORK.gtfs.stopName`. Stops without a code (STO stops of the feed) are
   left out.
+- **Stops gone from the GTFS**: `update-stops` keeps every key in place. One whose
+  stop_ids the GTFS has no more goes in `retired` of `gtfs/stops.json`: never
+  proposed, still read, "Stop no longer served" once neither the real time nor Transitous has it
+  (2026-12-31: 5,607 codes, 7 of them retired). Merely suspended stops, still in the GTFS, are not retired.
+  `npm run update-stops -- <file.zip>` reads a local archive.
+- 7379 and 7380 are gone from the GTFS but Transitous still listed them on 2026-12-31.
 - **Routes**: `route_id` equals the short name, except the O-Train lines
   (`1-373` is Line 1). `gtfs/routes.json` maps an id to the label.
 - **Real time**: `https://nextrip-public-api.azure-api.net/octranspo/gtfs-rt-tp/beta/v1/TripUpdates`,
