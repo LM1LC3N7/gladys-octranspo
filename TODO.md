@@ -4,6 +4,8 @@
 
 - Migration review minors: see `_lots/migration-reviews/w12-gladys-octranspo-r1.md`.
 
+Next patch: without a key, one repeat a weekday at Lincoln Fields (3014), route 85: the two platforms are 5 min 50 s apart but Transitous cuts the seconds, so 6 minutes (src/scenes/triggers.js:119); with a key, the loops of the 226 last just 6 minutes
+
 ## Decisions
 
 - **"Departure approaching" (2026-12-31)**: `src/scenes/triggers.js` follows a
