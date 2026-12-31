@@ -10,6 +10,8 @@ Next patch: code 9056 holds two stops 10 km apart (also 6636, 9820); one id in 4
 
 Next patch, optional: count as failed a read the last good feed stands in for (`getTripUpdates`, `STALE_FEED_MAX_MS`), so that "0 min" goes about 5 minutes after an empty or cut answer rather than 8. Not done: the read has to be flagged through `getTripUpdates`, `onPoll` and `pollDevice`, and cut answers alternating with errors would make the board flicker between 999 and the real waits
 
+Next patch: say in the docs (EN, FR) that « next departures » gives empty numbers for an unknown or removed stop
+
 ## Decisions
 
 - **"Departure approaching" (2026-12-31)**: `src/scenes/triggers.js` follows a
