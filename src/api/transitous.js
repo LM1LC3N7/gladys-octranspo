@@ -59,6 +59,18 @@ export function gtfsId(transitousId) {
 }
 
 /**
+ * The run behind a Transitous trip id, without the time it starts:
+ * `20261231_12:02_ca-on-OCTranspo_-1355` → `20261231_ca-on-OCTranspo_-1355`.
+ * Transitous cuts a trip added in real time into one trip per stop, each named
+ * after its own time: that is one bus. Day and trip are enough here, the
+ * OC Transpo GTFS has no trip repeated in a day (no frequencies.txt).
+ * @param {string | undefined} transitousId
+ */
+function runOf(transitousId) {
+  return transitousId?.replace(/^(\d{8})_\d{1,2}:\d{2}_/, '$1_');
+}
+
+/**
  * The label of the route of a Transitous stop time: the one of the stop table
  * for its route_id, else the names Transitous gives.
  * @param {object} entry
@@ -135,7 +147,7 @@ async function stopTimesAt(id, count, ids) {
       route,
       headsign: tidyHeadsign(entry.headsign, route),
       tripId: gtfsId(entry.tripId),
-      run: entry.tripId,
+      run: runOf(entry.tripId),
       // What the scenes follow. The trip alone is not enough: a quiet stop lists
       // the same one several days ahead, and a loop calls twice in one run.
       passage:

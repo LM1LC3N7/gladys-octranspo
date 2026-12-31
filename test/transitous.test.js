@@ -16,6 +16,7 @@ import {
   TransitousError,
 } from '../src/api/transitous.js';
 import { distanceMeters } from '../src/api/stops.js';
+import { departureCrossings } from '../src/scenes/triggers.js';
 import { stopTimesPayload } from './helpers/fixtures.js';
 import { restoreFetch, stubFetch } from './helpers/stubFetch.js';
 
@@ -107,6 +108,46 @@ test('scheduled departures have the shape of the real-time board', async () => {
     filtered.map((departure) => departure.route),
     ['7'],
   );
+});
+
+test('a bus added in real time is one run at every quay of a station', async () => {
+  const payload = stopTimesPayload(NOW, [
+    { minutes: 12, stopId: '9833' },
+    { minutes: 14, stopId: 'CD990' },
+    { minutes: 30, stopId: '9833' },
+  ]);
+  // Transitous cuts it into one trip per stop, named after the time there.
+  const names = ['20261231_12:02_', '20261231_12:04_', '20270101_12:02_'];
+  payload.stopTimes.forEach((entry, index) => {
+    entry.tripId = `${names[index]}ca-on-OCTranspo_-1355358863`;
+  });
+  stubFetch({ '/v5/stoptimes': payload });
+  const board = await scheduledDepartures({ id: '3009', routes: [] }, { now: NOW });
+  assert.deepEqual(
+    board.map(({ run, tripId }) => [run, tripId]),
+    [
+      ['20261231_ca-on-OCTranspo_-1355358863', '-1355358863'],
+      ['20261231_ca-on-OCTranspo_-1355358863', '-1355358863'],
+      // The same trip another day is another bus.
+      ['20270101_ca-on-OCTranspo_-1355358863', '-1355358863'],
+    ],
+  );
+  // Announced once, for both quays.
+  const passages = [];
+  const fired = [];
+  for (let minute = 0; minute < 15; minute += 1) {
+    const now = NOW + minute * 60_000;
+    const departures = await scheduledDepartures({ id: '3009', routes: [] }, { now });
+    fired.push(...departureCrossings(passages, departures, now / 1000));
+  }
+  assert.deepEqual(
+    fired.map(({ threshold }) => threshold),
+    [10, 5, 3, 2, 1],
+  );
+  // No trip, no run: such a bus is not followed.
+  for (const entry of payload.stopTimes) delete entry.tripId;
+  const [nameless] = await scheduledDepartures({ id: '3009', routes: [] }, { now: NOW });
+  assert.equal(nameless.run, undefined);
 });
 
 test('a stop description is cached for a day, and survives a failed refresh', async () => {

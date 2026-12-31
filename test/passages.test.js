@@ -77,8 +77,8 @@ test('a bus calling at two quays of a station is one passage', () => {
   assert.deepEqual(
     follow([
       [17.5, 4, station],
-      [24.5, 5, station],
-      [31.5, 6, station],
+      [23.3, 5, station],
+      [29.1, 6, station],
     ]),
     ONCE,
   );
@@ -112,31 +112,37 @@ test('a real loop keeps its two passages', () => {
     ]),
     [...ONCE, ...ONCE],
   );
-  // Ten minutes make a loop, a little less two quays.
-  assert.deepEqual(
-    read(
-      [0, [2.5, 4, station]],
-      [1, [1.5, 4, station], [11.5, 5, station]],
-      [3, [9.5, 5, station]],
-    ),
-    [[], [1], [10]],
-  );
-  assert.deepEqual(
-    read(
-      [0, [11.5, 4, station]],
-      [1, [10.5, 4, station], [20.4, 5, station]],
-      [11, [10.4, 5, station]],
-    ),
-    [[], [10], [15]],
-  );
-  assert.deepEqual(
+  // Line 24 at Chapel Hill: one quay, a tour of the neighbourhood, the next quay.
+  for (const back of [6, 8, 10]) {
+    assert.deepEqual(
+      follow([
+        [17.5, 4, station],
+        [17.5 + back, 12, station],
+      ]).sort((a, b) => a - b),
+      [...ONCE, ...ONCE].sort((a, b) => a - b),
+      `${back} minutes`,
+    );
+  }
+  // Six minutes make a loop, a little less two quays.
+  const after = (gap) =>
     read(
       [0, [11.5, 4, station]],
-      [1, [10.5, 4, station], [20.5, 5, station]],
-      [11, [10.5, 5, station]],
-    ),
-    [[], [10], [10, 15]],
-  );
+      [1, [10.5, 4, station], [10.5 + gap, 5, station]],
+      [7, [4.5 + gap, 5, station]],
+    );
+  assert.deepEqual(after(5.9), [[], [10], [15]]);
+  assert.deepEqual(after(6), [[], [10], [10, 15]]);
+  // Several quays and no rank: only the time tells, ten minutes.
+  const unranked = (gap) =>
+    read(
+      [0, [6.5, undefined, station]],
+      [1, [5.5, undefined, station]],
+      [7],
+      [8, [gap - 1.5, undefined, station]],
+      [12, [gap - 5.5, undefined, station]],
+    ).flat();
+  assert.deepEqual(unranked(9.9), [5]);
+  assert.deepEqual(unranked(10.1), [5, 5]);
   // At a single pole, a bus back two minutes later is a second call; closer, the
   // rank was corrected.
   assert.deepEqual(read([0, [2.5, 4], [4.5, 8]], [1, [1.5, 4], [3.5, 8]], [3, [1.5, 8]]), [

@@ -105,10 +105,18 @@ const isCount = (value) => Number.isFinite(value);
 const SAME_RUN_SECONDS = 12 * 60 * 60;
 
 /**
- * A bus calling at two quays of a station this close is one passage. A real
- * loop comes back later than that.
+ * Without a rank, two calls of a run this close are one passage: only the time
+ * tells a second call from a late bus.
  */
 const SAME_PASSAGE_SECONDS = 10 * 60;
+
+/**
+ * A bus calling at two quays of a station this close is one passage. In the whole
+ * OC Transpo timetable (2026-12-31), two quays in a row are less than 6 minutes
+ * apart, and a bus back later has served other stops in between: it is a loop (the
+ * 24 and the 226 at Chapel Hill come back 6 to 10 minutes later).
+ */
+const SAME_STATION_SECONDS = 6 * 60;
 
 /**
  * At a single pole, two calls closer than this are one, whose rank or planned
@@ -187,8 +195,8 @@ function findPassage(passages, departure, nowSeconds, seen) {
   if (known || sameRun.length === 0) return known || undefined;
 
   const [closest] = sameRun;
-  const wide = severalStops || timeOnly(closest, call);
-  if (gap(closest) < (wide ? SAME_PASSAGE_SECONDS : SAME_CALL_SECONDS)) return closest;
+  const ranked = severalStops ? SAME_STATION_SECONDS : SAME_CALL_SECONDS;
+  if (gap(closest) < (timeOnly(closest, call) ? SAME_PASSAGE_SECONDS : ranked)) return closest;
   if (call) return undefined;
   return sameRun.find((passage) => !seen.has(passage) && isPutOff(passage, departure, nowSeconds));
 }
