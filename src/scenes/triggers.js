@@ -64,7 +64,7 @@ const previousReadings = new Map();
 
 /**
  * Forget the previous reading of one device: the next one starts afresh
- * (a device in outage, src/devices/outage.js). A stop keeps the thresholds
+ * (a stop in a long outage, src/devices/outage.js). A stop keeps the thresholds
  * already fired: the same bus is not announced twice.
  * @param {string} key the blueprint key
  */
@@ -80,6 +80,17 @@ export function forgetSceneReading(key) {
   for (const { calls } of previous) {
     for (const above of calls.values()) above.clear();
   }
+}
+
+/**
+ * A read of one device failed: a bus it would have shown then gone is not announced
+ * at the next good reads, when it is on the board for a few seconds more.
+ * @param {string} key the blueprint key
+ */
+export function missSceneReading(key) {
+  const previous = previousReadings.get(key);
+  if (!Array.isArray(previous)) return;
+  for (const passage of previous) passage.missed = true;
 }
 
 /** Forget the previous reading of every device (configuration change). */
@@ -141,9 +152,9 @@ const ANY_CALL = '';
  *   seconds); `calls`: the thresholds each of its calls was seen above (two quays of
  *   a station are two calls), `above` those of the last call read; `fired`: the
  *   thresholds announced, once for all its calls; `readAt`: the last read of the
- *   stop, `missed` when the bus was not in it; `unsure`: known from before a
- *   configuration change; `comesBack`: whether the feed listed a later call of the
- *   run at the stop (undefined: it does not list them all)
+ *   stop, `missed` when it failed, or the bus was not in it or had just left after
+ *   that; `unsure`: known from before a configuration change; `comesBack`: whether the
+ *   feed listed a later call of the run at the stop (undefined: it does not list them all)
  */
 
 /** Whether only the time tells if a call is one of a passage. */
@@ -226,6 +237,7 @@ export function departureCrossings(passages, departures, nowSeconds) {
   dropOldPassages(passages, nowSeconds);
   const crossings = [];
   const seen = new Set();
+  const followed = new Set();
   for (const departure of departures) {
     const { run, tripId, time, comesBack, passage: call } = departure;
     if (!run) continue;
@@ -242,6 +254,7 @@ export function departureCrossings(passages, departures, nowSeconds) {
     seen.add(passage);
     // Back on the board once gone: nothing to announce any more.
     if (passage.missed && time < nowSeconds) continue;
+    followed.add(passage);
     for (const threshold of DEPARTURE_THRESHOLDS) {
       if (departure.minutes > threshold) {
         above.add(threshold);
@@ -253,7 +266,7 @@ export function departureCrossings(passages, departures, nowSeconds) {
   }
   for (const passage of passages) {
     passage.readAt = nowSeconds;
-    passage.missed = !seen.has(passage);
+    passage.missed = !followed.has(passage);
   }
   return crossings;
 }
