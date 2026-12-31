@@ -10,6 +10,8 @@ the notes of the version's GitHub Release.
 
 ## [Unreleased]
 
+## [0.1.8] - 2026-12-31
+
 ### Fixed
 
 - Without an API key, a quiet stop next to a busy one could say "no departure" (999), or miss departures:
@@ -106,7 +108,8 @@ the notes of the version's GitHub Release.
 - Stop search by name or number, in the stop list shipped with the image.
 - Dashboard widget, scene trigger and scene action (Gladys 5.1.0+).
 
-[Unreleased]: https://github.com/LM1LC3N7/gladys-octranspo/compare/v0.1.7...HEAD
+[Unreleased]: https://github.com/LM1LC3N7/gladys-octranspo/compare/v0.1.8...HEAD
+[0.1.8]: https://github.com/LM1LC3N7/gladys-octranspo/compare/v0.1.7...v0.1.8
 [0.1.7]: https://github.com/LM1LC3N7/gladys-octranspo/compare/v0.1.6...v0.1.7
 [0.1.6]: https://github.com/LM1LC3N7/gladys-octranspo/compare/v0.1.5...v0.1.6
 [0.1.5]: https://github.com/LM1LC3N7/gladys-octranspo/compare/v0.1.4...v0.1.5
