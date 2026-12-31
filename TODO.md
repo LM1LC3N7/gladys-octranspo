@@ -6,6 +6,8 @@
 
 Next patch: without a key, one repeat a weekday at Lincoln Fields (3014), route 85: the two platforms are 5 min 50 s apart but Transitous cuts the seconds, so 6 minutes (src/scenes/triggers.js:119); with a key, the loops of the 226 last just 6 minutes
 
+Next patch: the next bus several days away reads « ~5200 min » (summary, widget, scene action): see _lots/hors-lot/review-voisins-r1.md; a stop removed by the network must say so and leave the search (_lots/hors-lot/tables-perimees.md)
+
 ## Decisions
 
 - **"Departure approaching" (2026-12-31)**: `src/scenes/triggers.js` follows a
